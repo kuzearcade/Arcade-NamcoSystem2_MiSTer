@@ -13,7 +13,7 @@
 // It sits on video_retime's output (CLK_VIDEO, clk_sd), after which every
 // signal is delayed one clock. DDR: two frames of 224 lines, each line 144
 // words of two pixels ({8'd0, odd, 8'd0, even}), at a 2 KB stride, from
-// 0x30000000 (screen_rotate's buffers are at 0x24000000). The port is the
+// 0x3C000000 (screen_rotate's buffers are at 0x24000000). The port is the
 // framework's; `owns` says this module is using it (the top gives it to
 // screen_rotate otherwise), and it lets go only between transfers.
 module ns2_flipbuf (
@@ -43,7 +43,8 @@ module ns2_flipbuf (
 	output      [7:0] DDRAM_BE,
 	output reg        DDRAM_WE
 );
-	localparam [28:0] BASE = 29'h06000000;   // 0x30000000 / 8
+	localparam [28:0] BASE = 29'h07800000;   // 0x3C000000 / 8: clear of the ROM image that
+	                                         // Main_MiSTer writes at 0x30000000 (NS2-38)
 	localparam        W    = 288;            // pixels a line
 	localparam        H    = 224;            // lines
 	localparam        PAIRS = W / 2;         // words a line
